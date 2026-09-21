@@ -6,7 +6,6 @@ class CommonFunctions {
   Future<void> openPlayStore() async {
     const playStoreUrl =
         'https://play.google.com/store/apps/details?id=com.game.thambola';
-
     //  const playStoreUrl ="https://play.google.com/apps/testing/com.game.thambola";
 
     // const appStoreUrl = 'https://apps.apple.com/app/id=com.game.thambola';

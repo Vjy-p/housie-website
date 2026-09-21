@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:housie_tambola/screens/homepage/sections/app_bar/nav_item.dart';
+import 'package:housie_tambola/utils/common_functions.dart';
 import 'package:housie_tambola/utils/constants.dart';
 import 'package:housie_tambola/utils/scroll_helper.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
@@ -12,7 +13,7 @@ class SideMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return Drawer(
       child: SafeArea(
-        minimum: EdgeInsets.symmetric(horizontal: 16, vertical: 60),
+        minimum: const EdgeInsets.symmetric(horizontal: 16, vertical: 60),
         child: Column(
           spacing: 16,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,8 +67,10 @@ class SideMenu extends StatelessWidget {
             ),
 
             FilledButton(
-              onPressed: () {},
-              child: Text(
+              onPressed: () {
+                CommonFunctions().openPlayStore();
+              },
+              child: const Text(
                 "Download",
                 style: TextStyle(
                   color: AppColors.text,

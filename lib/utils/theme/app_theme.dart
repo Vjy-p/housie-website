@@ -47,7 +47,7 @@ class AppTheme {
     // textTheme: GoogleFonts.ramabhadraTextTheme(),
     // primaryTextTheme: GoogleFonts.ramabhadraTextTheme(),
     scaffoldBackgroundColor: AppColors.background,
-    colorScheme: ColorScheme.dark(
+    colorScheme: const ColorScheme.dark(
       primary: AppColors.primary,
       secondary: AppColors.secondary,
       surface: AppColors.surface,

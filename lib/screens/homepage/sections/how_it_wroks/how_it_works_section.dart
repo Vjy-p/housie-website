@@ -32,20 +32,20 @@ class HowItWorksSection extends StatelessWidget {
               ),
             ).animate().fadeIn(duration: 600.ms).slideY(begin: .15),
 
-            Text(
+            const Text(
               "Choose your favorite way to play Housie.",
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.subtitle, fontSize: 16),
+              style: TextStyle(color: AppColors.subtitle, fontSize: 16),
             ).animate(delay: 150.ms).fadeIn(duration: 500.ms),
             SizedBox(height: isMobile ? 20 : 30),
-            Center(
+            const Center(
               child: Wrap(
                 spacing: 24,
                 runSpacing: 24,
                 alignment: WrapAlignment.center,
                 runAlignment: WrapAlignment.center,
                 crossAxisAlignment: WrapCrossAlignment.center,
-                children: const [
+                children: [
                   GameModeCard(
                     icon: Icons.smart_toy_outlined,
                     title: "Play with Computer",

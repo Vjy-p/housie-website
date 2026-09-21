@@ -21,12 +21,14 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       routerConfig: appRouter,
       theme: AppTheme.dark,
+      themeAnimationCurve: Curves.bounceInOut,
       // This allows you to drag with a mouse (like on mobile)
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         dragDevices: {
           PointerDeviceKind.mouse,
           PointerDeviceKind.touch,
           PointerDeviceKind.stylus,
+          PointerDeviceKind.invertedStylus,
           PointerDeviceKind.trackpad,
           PointerDeviceKind.unknown,
         },

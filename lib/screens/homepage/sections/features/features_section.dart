@@ -60,7 +60,7 @@ class FeaturesSection extends StatelessWidget {
       alignment: isMobile ? Alignment.topLeft : Alignment.topCenter,
       child: Column(
         children: [
-          Text(
+          const Text(
             "Everything You Need",
             style: TextStyle(
               color: AppColors.white,

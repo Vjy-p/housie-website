@@ -15,12 +15,12 @@ class Bullet extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.check_circle, size: 18, color: AppColors.success),
+          const Icon(Icons.check_circle, size: 18, color: AppColors.success),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               text,
-              style: TextStyle(
+              style: const TextStyle(
                 color: AppColors.subtitle,
                 fontWeight: FontWeight.normal,
                 fontSize: 14,

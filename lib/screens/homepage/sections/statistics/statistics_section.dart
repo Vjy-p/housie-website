@@ -16,12 +16,12 @@ class StatisticsSection extends StatelessWidget {
         vertical: mobile ? 16 : 40,
         horizontal: mobile ? 0 : 20,
       ),
-      child: Center(
+      child: const Center(
         child: Wrap(
           spacing: 50,
           runSpacing: 30,
           alignment: WrapAlignment.center,
-          children: const [
+          children: [
             StatisticsCard("12K+", "Players"),
             StatisticsCard("1500+", "Games"),
             StatisticsCard("500+", "Rooms"),

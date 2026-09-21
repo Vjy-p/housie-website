@@ -25,7 +25,7 @@ class HomePage extends StatelessWidget {
 
     return CustomBackground(
       appBar: customAppBar(context: context, mobile: mobile),
-      child: SingleChildScrollView(
+      child: const SingleChildScrollView(
         physics: BouncingScrollPhysics(),
         padding: EdgeInsets.zero,
         child: Column(
@@ -59,7 +59,7 @@ class HomePage extends StatelessWidget {
                   horizontal: mobile ? 10 : 28,
                   vertical: 10,
                 ),
-                margin: EdgeInsets.only(top: 10),
+                margin: const EdgeInsets.only(top: 10),
                 decoration: BoxDecoration(
                   color: AppColors.white.withValues(alpha: .06),
                   borderRadius: BorderRadius.circular(18),
@@ -81,7 +81,7 @@ class HomePage extends StatelessWidget {
                           return EndDrawerButton(
                             style: ButtonStyle(
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              padding: WidgetStatePropertyAll(EdgeInsets.zero),
+                              padding: const WidgetStatePropertyAll(EdgeInsets.zero),
                               visualDensity: VisualDensity.compact,
                               shape: WidgetStatePropertyAll(
                                 RoundedRectangleBorder(
@@ -135,7 +135,7 @@ class HomePage extends StatelessWidget {
                           onPressed: () {
                             CommonFunctions().openPlayStore();
                           },
-                          child: Text(
+                          child: const Text(
                             "Download",
                             style: TextStyle(
                               color: AppColors.text,

@@ -25,7 +25,7 @@ class FaqSection extends StatelessWidget {
                 Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        const Text(
                               "Frequently Asked Questions",
                               style: TextStyle(
                                 fontSize: 42,
@@ -40,7 +40,7 @@ class FaqSection extends StatelessWidget {
                               end: 0,
                               curve: Curves.easeOutCubic,
                             ),
-                        Text(
+                        const Text(
                               "Everything you need to know about Housie Game.",
                               style: TextStyle(color: AppColors.subtitle),
                             )
@@ -110,11 +110,11 @@ class FaqSection extends StatelessWidget {
             collapsedIconColor: AppColors.primary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadiusGeometry.circular(18),
-              side: BorderSide(color: AppColors.card),
+              side: const BorderSide(color: AppColors.card),
             ),
             collapsedShape: RoundedRectangleBorder(
               borderRadius: BorderRadiusGeometry.circular(18),
-              side: BorderSide(color: AppColors.card),
+              side: const BorderSide(color: AppColors.card),
             ),
             title: Text(
               title,

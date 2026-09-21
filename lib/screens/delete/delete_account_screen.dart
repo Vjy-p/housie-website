@@ -1,10 +1,13 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:go_router/go_router.dart';
 import 'package:housie_tambola/utils/responsive.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
 import 'package:housie_tambola/widgets/background/custom_background.dart';
 import 'package:housie_tambola/widgets/bullet_widget.dart';
 import 'package:housie_tambola/widgets/card_widget.dart';
+import 'package:housie_tambola/widgets/glass_container.dart';
 
 class DeleteAccountScreen extends StatelessWidget {
   const DeleteAccountScreen({super.key});
@@ -18,16 +21,28 @@ class DeleteAccountScreen extends StatelessWidget {
           horizontal: isMobile ? 16 : 24,
           vertical: isMobile ? 20 : 60,
         ),
-        physics: BouncingScrollPhysics(),
+        physics: const BouncingScrollPhysics(),
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 900),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _header(),
-                const SizedBox(height: 50),
-                CardWidget(
+                _header(
+                  isMobile: isMobile,
+                  onTap: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go("/");
+                    }
+                  },
+                ),
+                if (!kIsWeb && isMobile)
+                  const SizedBox(height: 30)
+                else
+                  const SizedBox(height: 50),
+                const CardWidget(
                   index: 0,
                   icon: Icons.info_outline,
                   title: "Delete Your Account",
@@ -59,11 +74,11 @@ class DeleteAccountScreen extends StatelessWidget {
                   ),
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 2,
                   icon: Icons.list_alt,
                   title: "How to Delete Your Account",
-                  child: const Column(
+                  child: Column(
                     children: [
                       Bullet(0, "Open the Housie Game app."),
                       Bullet(1, "Go to your Profile."),
@@ -77,11 +92,11 @@ class DeleteAccountScreen extends StatelessWidget {
                   ),
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 3,
                   icon: Icons.delete_forever_outlined,
                   title: "Data That Will Be Deleted",
-                  child: const Column(
+                  child: Column(
                     children: [
                       Bullet(0, "Your anonymous account."),
                       Bullet(1, "Your display name."),
@@ -94,13 +109,13 @@ class DeleteAccountScreen extends StatelessWidget {
                   ),
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 4,
                   icon: Icons.storage_outlined,
                   title: "Data That May Be Retained",
                   description:
                       "Certain anonymous information may be retained for a limited period where required for:",
-                  child: const Column(
+                  child: Column(
                     children: [
                       Bullet(0, "Fraud prevention."),
                       Bullet(1, "Security investigations."),
@@ -111,7 +126,7 @@ class DeleteAccountScreen extends StatelessWidget {
                   ),
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 5,
                   icon: Icons.verified_user_outlined,
                   title: "Privacy",
@@ -119,21 +134,21 @@ class DeleteAccountScreen extends StatelessWidget {
                       "Any retained records do not personally identify you.",
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 6,
                   icon: Icons.help_outline,
                   title: "Need Help?",
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         "If you cannot access the app and need assistance deleting your account, please contact us.",
                         style: TextStyle(
                           color: AppColors.subtitle,
                           fontSize: 14,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
                       SelectableText(
                         "housieconnect@gmail.com",
                         style: TextStyle(
@@ -141,8 +156,8 @@ class DeleteAccountScreen extends StatelessWidget {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(height: 16),
-                      const Text(
+                      SizedBox(height: 16),
+                      Text(
                         "Please include your in-game display name (if known) to help us locate your account.",
                         style: TextStyle(
                           color: AppColors.subtitle,
@@ -180,30 +195,79 @@ class DeleteAccountScreen extends StatelessWidget {
     );
   }
 
-  Widget _header() {
+  Widget _header({required bool isMobile, required Function()? onTap}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-              "Delete Account",
-              style: TextStyle(
-                fontSize: 48,
-                color: AppColors.white,
-                fontWeight: FontWeight.bold,
+        if (!kIsWeb && isMobile)
+          SafeArea(
+            bottom: false,
+            child:
+                Row(
+                      spacing: 20,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        GlassContainer(
+                          borderRadius: 12,
+                          padding: EdgeInsets.zero,
+                          margin: EdgeInsets.zero,
+                          child: MaterialButton(
+                            minWidth: 42,
+                            height: 42,
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            visualDensity: VisualDensity.comfortable,
+                            padding: EdgeInsets.zero,
+                            onPressed: onTap,
+                            child: const Icon(
+                              Icons.arrow_back_ios_new,
+                              color: AppColors.white,
+                              size: 20,
+                            ),
+                          ),
+                        ),
+
+                        const Flexible(
+                          child: Text(
+                            "Delete Account",
+                            style: TextStyle(
+                              fontSize: 32,
+                              color: AppColors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                    .animate()
+                    .fadeIn(duration: 700.ms, curve: Curves.easeOut)
+                    .slideY(
+                      begin: .25,
+                      end: 0,
+                      duration: 700.ms,
+                      curve: Curves.easeOutCubic,
+                    ),
+          )
+        else
+          const Text(
+                "Delete Account",
+                style: TextStyle(
+                  fontSize: 48,
+                  color: AppColors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              )
+              .animate()
+              .fadeIn(duration: 700.ms, curve: Curves.easeOut)
+              .slideY(
+                begin: .25,
+                end: 0,
+                duration: 700.ms,
+                curve: Curves.easeOutCubic,
               ),
-            )
-            .animate()
-            .fadeIn(duration: 700.ms, curve: Curves.easeOut)
-            .slideY(
-              begin: .25,
-              end: 0,
-              duration: 700.ms,
-              curve: Curves.easeOutCubic,
-            ),
 
         const SizedBox(height: 10),
-
-        Text(
+        const Text(
               "Last Updated • June 30, 2026",
               style: TextStyle(fontSize: 12, color: AppColors.grey),
             )

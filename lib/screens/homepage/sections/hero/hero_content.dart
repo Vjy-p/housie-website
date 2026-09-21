@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:housie_tambola/utils/common_functions.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
 
 class HeroContent extends StatelessWidget {
@@ -16,7 +17,7 @@ class HeroContent extends StatelessWidget {
             color: AppColors.card,
             borderRadius: BorderRadius.circular(30),
           ),
-          child: Text(
+          child: const Text(
             "🎉 Real-Time Multiplayer",
             style: TextStyle(
               color: AppColors.text,
@@ -25,10 +26,8 @@ class HeroContent extends StatelessWidget {
             ),
           ),
         ).animate().fade().slideX(),
-
         const SizedBox(height: 25),
-
-        Text(
+        const Text(
           "Play Tambola\nwith Friends",
           style: TextStyle(
             color: AppColors.text,
@@ -37,10 +36,8 @@ class HeroContent extends StatelessWidget {
             height: 1.1,
           ),
         ).animate().fade(delay: 300.ms).slideY(),
-
         const SizedBox(height: 24),
-
-        Text(
+        const Text(
           "Create rooms, invite friends, and enjoy seamless real-time Tambola games anytime, anywhere.",
           style: TextStyle(
             color: AppColors.subtitle,
@@ -49,15 +46,15 @@ class HeroContent extends StatelessWidget {
             height: 1.6,
           ),
         ).animate().fade(delay: 500.ms),
-
         const SizedBox(height: 40),
-
         Row(
           children: [
             FilledButton.icon(
-              onPressed: () {},
+              onPressed: () {
+                CommonFunctions().openPlayStore();
+              },
               icon: const Icon(Icons.download, color: AppColors.white),
-              label: Text(
+              label: const Text(
                 "Download App",
                 style: TextStyle(
                   color: AppColors.text,
@@ -71,7 +68,7 @@ class HeroContent extends StatelessWidget {
 
             OutlinedButton(
               onPressed: () {},
-              child: Text(
+              child: const Text(
                 "Learn More",
                 style: TextStyle(
                   color: AppColors.text,
@@ -82,15 +79,11 @@ class HeroContent extends StatelessWidget {
             ),
           ],
         ).animate().fade(delay: 700.ms),
-
         const SizedBox(height: 40),
-
-        Row(
+        const Row(
           children: [
             Icon(Icons.star, color: Colors.amber),
-
             SizedBox(width: 8),
-
             Text(
               "10K+ Happy Players",
               style: TextStyle(

@@ -28,7 +28,7 @@ class CustomBackground extends StatelessWidget {
             child: Scaffold(
               appBar: appBar,
               backgroundColor: Colors.transparent,
-              endDrawer: appBar != null && mobile ? SideMenu() : null,
+              endDrawer: appBar != null && mobile ? const SideMenu() : null,
               body: Column(children: [Expanded(child: child)]),
             ),
           ),

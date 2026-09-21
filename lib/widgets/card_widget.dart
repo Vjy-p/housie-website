@@ -22,7 +22,7 @@ class CardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GlassContainer(
           bgcolor: AppColors.white.withValues(red: 0.7),
-          margin: EdgeInsets.only(bottom: 20),
+          margin: const EdgeInsets.only(bottom: 20),
           // margin: const EdgeInsets.only(bottom: 28),
           // padding: const EdgeInsets.all(24),
           // decoration: BoxDecoration(
@@ -46,12 +46,14 @@ class CardWidget extends StatelessWidget {
                         curve: Curves.elasticOut,
                       ),
                   const SizedBox(width: 10),
-                  Text(
-                    title,
-                    style: TextStyle(
-                      color: AppColors.text,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 22,
+                  Flexible(
+                    child: Text(
+                      title,
+                      style: const TextStyle(
+                        color: AppColors.text,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 22,
+                      ),
                     ),
                   ),
                 ],
@@ -61,7 +63,7 @@ class CardWidget extends StatelessWidget {
               if (description != null && description?.isNotEmpty == true)
                 Text(
                   description ?? "",
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: AppColors.subtitle,
                     fontWeight: FontWeight.normal,
                     fontSize: 14,

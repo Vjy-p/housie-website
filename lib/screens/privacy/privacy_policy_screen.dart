@@ -1,19 +1,17 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:go_router/go_router.dart';
 import 'package:housie_tambola/utils/responsive.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
 import 'package:housie_tambola/widgets/background/custom_background.dart';
 import 'package:housie_tambola/widgets/bullet_widget.dart';
 import 'package:housie_tambola/widgets/card_widget.dart';
+import 'package:housie_tambola/widgets/glass_container.dart';
 
-class PrivacyPolicyScreen extends StatefulWidget {
+class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
 
-  @override
-  State<PrivacyPolicyScreen> createState() => _PrivacyPolicyScreenState();
-}
-
-class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
   @override
   Widget build(BuildContext context) {
     final isMobile = Responsive.isMobile(context);
@@ -24,20 +22,32 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
           horizontal: isMobile ? 16 : 24,
           vertical: isMobile ? 20 : 60,
         ),
-        physics: BouncingScrollPhysics(),
+        physics: const BouncingScrollPhysics(),
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 900),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _header(),
-                const SizedBox(height: 50),
-                CardWidget(
+                _header(
+                  isMobile: isMobile,
+                  onTap: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go("/");
+                    }
+                  },
+                ),
+                if (!kIsWeb && isMobile)
+                  const SizedBox(height: 30)
+                else
+                  const SizedBox(height: 50),
+                const CardWidget(
                   index: 0,
                   icon: Icons.info_outline,
                   title: "Information We Collect",
-                  child: const Column(
+                  child: Column(
                     children: [
                       Bullet(
                         0,
@@ -58,7 +68,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                     ],
                   ),
                 ),
-                CardWidget(
+                const CardWidget(
                   index: 1,
                   icon: Icons.lock_outline,
                   title: "Anonymous Authentication",
@@ -66,7 +76,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                       "Our app uses Firebase Anonymous Authentication to securely create an anonymous account. No email address, password or phone number is required.",
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 2,
                   icon: Icons.person_outline,
                   title: "Profile Information",
@@ -74,11 +84,11 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                       "You may choose a display name and optionally upload a profile picture. These may be visible to other players.",
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 3,
                   icon: Icons.sports_esports,
                   title: "How We Use Your Information",
-                  child: const Column(
+                  child: Column(
                     children: [
                       Bullet(0, "Provide online multiplayer gameplay."),
                       Bullet(1, "Save your game progress."),
@@ -90,7 +100,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                   ),
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 4,
                   icon: Icons.campaign_outlined,
                   title: "Advertising",
@@ -98,7 +108,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                       "Google AdMob may collect device identifiers to provide personalized or non-personalized advertisements.",
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 5,
                   icon: Icons.analytics_outlined,
                   title: "Analytics",
@@ -106,7 +116,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                       "Firebase Analytics and Crashlytics help us improve stability and user experience.",
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 6,
                   icon: Icons.notifications_active_outlined,
                   title: "Notifications",
@@ -114,7 +124,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                       "Firebase Cloud Messaging (FCM) may be used for gameplay notifications and announcements.",
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 7,
                   icon: Icons.storage_outlined,
                   title: "Data Storage",
@@ -122,11 +132,11 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                       "Data is securely stored using Firebase and Supabase.",
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 8,
                   icon: Icons.share_outlined,
                   title: "Data Sharing",
-                  child: const Column(
+                  child: Column(
                     children: [
                       Bullet(0, "Google Firebase"),
                       Bullet(1, "Google AdMob"),
@@ -135,7 +145,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                   ),
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 9,
                   icon: Icons.child_care_outlined,
                   title: "Children's Privacy",
@@ -143,7 +153,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                       "Children should use the app under parental supervision. We do not knowingly collect unnecessary personal information.",
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 10,
                   icon: Icons.security,
                   title: "Data Security",
@@ -151,7 +161,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                       "We use industry-standard security measures and encrypted connections.",
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 11,
                   icon: Icons.delete_outline,
                   title: "Your Rights",
@@ -159,7 +169,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                       "You may delete your account and associated game data from the app or contact us by email.",
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 12,
                   icon: Icons.update,
                   title: "Changes",
@@ -167,11 +177,11 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                       "We may update this Privacy Policy periodically.",
                 ),
 
-                CardWidget(
+                const CardWidget(
                   index: 13,
                   icon: Icons.email_outlined,
                   title: "Contact",
-                  child: const SelectableText(
+                  child: SelectableText(
                     "housieconnect@gmail.com",
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
@@ -199,30 +209,78 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
     );
   }
 
-  Widget _header() {
+  Widget _header({required bool isMobile, required Function()? onTap}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-              "Privacy Policy",
-              style: TextStyle(
-                fontSize: 48,
-                color: AppColors.white,
-                fontWeight: FontWeight.bold,
+        if (!kIsWeb && isMobile)
+          SafeArea(
+            bottom: false,
+            child:
+                Row(
+                      spacing: 20,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        GlassContainer(
+                          borderRadius: 12,
+                          padding: EdgeInsets.zero,
+                          margin: EdgeInsets.zero,
+                          child: MaterialButton(
+                            minWidth: 42,
+                            height: 42,
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            visualDensity: VisualDensity.comfortable,
+                            padding: EdgeInsets.zero,
+                            onPressed: onTap,
+                            child: const Icon(
+                              Icons.arrow_back_ios_new,
+                              color: AppColors.white,
+                              size: 20,
+                            ),
+                          ),
+                        ),
+
+                        const Flexible(
+                          child: Text(
+                            "Privacy Policy",
+                            style: TextStyle(
+                              fontSize: 32,
+                              color: AppColors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                    .animate()
+                    .fadeIn(duration: 700.ms, curve: Curves.easeOut)
+                    .slideY(
+                      begin: .25,
+                      end: 0,
+                      duration: 700.ms,
+                      curve: Curves.easeOutCubic,
+                    ),
+          )
+        else
+          const Text(
+                "Privacy Policy",
+                style: TextStyle(
+                  fontSize: 48,
+                  color: AppColors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              )
+              .animate()
+              .fadeIn(duration: 700.ms, curve: Curves.easeOut)
+              .slideY(
+                begin: .25,
+                end: 0,
+                duration: 700.ms,
+                curve: Curves.easeOutCubic,
               ),
-            )
-            .animate()
-            .fadeIn(duration: 700.ms, curve: Curves.easeOut)
-            .slideY(
-              begin: .25,
-              end: 0,
-              duration: 700.ms,
-              curve: Curves.easeOutCubic,
-            ),
-
         const SizedBox(height: 10),
-
-        Text(
+        const Text(
               "Last Updated • June 30, 2026",
               style: TextStyle(
                 fontSize: 12,

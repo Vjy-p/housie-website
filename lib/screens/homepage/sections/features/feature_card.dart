@@ -42,8 +42,9 @@ class _FeatureCardState extends State<FeatureCard> {
       },
 
       child: AnimatedScale(
-        duration: const Duration(milliseconds: 200),
-        scale: hovering ? 1.04 : 1,
+        duration: const Duration(milliseconds: 300),
+        scale: hovering ? 1.05 : 1,
+        curve: Curves.bounceOut,
         child: GlassContainer(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -59,7 +60,7 @@ class _FeatureCardState extends State<FeatureCard> {
                 widget.title,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   color: AppColors.white,
                   fontWeight: FontWeight.bold,
                   fontSize: 14,

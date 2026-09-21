@@ -91,9 +91,9 @@ class HomepageFooter extends StatelessWidget {
                       style: TextStyle(color: AppColors.white),
                     ),
                   ),
-                  Padding(
+                  const Padding(
                     padding: EdgeInsets.only(left: 8, bottom: 4),
-                    child: const SelectableText(
+                    child: SelectableText(
                       "housieconnect@gmail.com",
                       style: TextStyle(
                         color: Colors.deepPurple,
@@ -121,7 +121,7 @@ class HomepageFooter extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   IconButton(
-                    style: ButtonStyle(
+                    style: const ButtonStyle(
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       visualDensity: VisualDensity.compact,
                       padding: WidgetStatePropertyAll(EdgeInsets.zero),
@@ -158,7 +158,7 @@ class HomepageFooter extends StatelessWidget {
 
   Widget textButton(String text, VoidCallback onTap) {
     return TextButton(
-      style: ButtonStyle(
+      style: const ButtonStyle(
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         visualDensity: VisualDensity.compact,
         padding: WidgetStatePropertyAll(
