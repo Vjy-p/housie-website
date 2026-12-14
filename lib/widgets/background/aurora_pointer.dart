@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AuroraPainter extends CustomPainter {
   final double progress;

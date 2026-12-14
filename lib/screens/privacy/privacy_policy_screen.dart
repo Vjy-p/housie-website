@@ -1,5 +1,4 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:housie_tambola/utils/responsive.dart';
@@ -8,6 +7,7 @@ import 'package:housie_tambola/widgets/background/custom_background.dart';
 import 'package:housie_tambola/widgets/bullet_widget.dart';
 import 'package:housie_tambola/widgets/card_widget.dart';
 import 'package:housie_tambola/widgets/glass_container.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
@@ -35,7 +35,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                     if (context.canPop()) {
                       context.pop();
                     } else {
-                      context.go("/");
+                      context.go('/');
                     }
                   },
                 ),
@@ -46,24 +46,33 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 const CardWidget(
                   index: 0,
                   icon: Icons.info_outline,
-                  title: "Information We Collect",
+                  title: 'Information We Collect',
                   child: Column(
                     children: [
                       Bullet(
                         0,
-                        "Anonymous user ID created through Firebase Anonymous Authentication.",
+                        'Account information received through Google Sign-In, such as your name, email address, profile picture (if available), and Google account identifier.',
                       ),
-                      Bullet(1, "Display name entered in the app."),
-                      Bullet(2, "Optional profile picture."),
+                      Bullet(
+                        1,
+                        'A Firebase Authentication user ID used to identify your account.',
+                      ),
+                      Bullet(
+                        2,
+                        'Display name and profile information you provide or update in the app.',
+                      ),
                       Bullet(
                         3,
-                        "Gameplay information including rooms, scores, wins and leaderboards.",
+                        'Gameplay information including rooms, tickets, scores, wins and leaderboards.',
                       ),
-                      Bullet(4, "Crash reports and diagnostics."),
-                      Bullet(5, "Analytics information."),
+                      Bullet(
+                        4,
+                        'Crash reports, diagnostics and device/app information.',
+                      ),
+                      Bullet(5, 'Analytics information about app usage.'),
                       Bullet(
                         6,
-                        "Advertising identifiers used by Google AdMob.",
+                        'Advertising identifiers and related information used by Google AdMob, where applicable.',
                       ),
                     ],
                   ),
@@ -71,31 +80,47 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 const CardWidget(
                   index: 1,
                   icon: Icons.lock_outline,
-                  title: "Anonymous Authentication",
+                  title: 'Google Sign-In and Authentication',
                   description:
-                      "Our app uses Firebase Anonymous Authentication to securely create an anonymous account. No email address, password or phone number is required.",
+                      "You sign in using your Google account. When you choose Google Sign-In, Google shares basic account information with our authentication provider, Firebase Authentication, such as your name, email address, profile picture (if available), and a unique account identifier. We use this information to authenticate you, create or access your Housie account, and associate your game activity with that account. We do not receive or store your Google account password. Google Sign-In is subject to Google's terms and privacy policy.",
                 ),
 
                 const CardWidget(
                   index: 2,
                   icon: Icons.person_outline,
-                  title: "Profile Information",
+                  title: 'Profile Information',
                   description:
-                      "You may choose a display name and optionally upload a profile picture. These may be visible to other players.",
+                      'Your Google account name and profile picture may be used to populate your in-app profile. You may also provide or update your display name and profile picture in the app. Information shown in rooms, gameplay and leaderboards may be visible to other players.',
                 ),
 
                 const CardWidget(
                   index: 3,
                   icon: Icons.sports_esports,
-                  title: "How We Use Your Information",
+                  title: 'How We Use Your Information',
                   child: Column(
                     children: [
-                      Bullet(0, "Provide online multiplayer gameplay."),
-                      Bullet(1, "Save your game progress."),
-                      Bullet(2, "Display leaderboards."),
-                      Bullet(3, "Prevent abuse and cheating."),
-                      Bullet(4, "Improve app performance."),
-                      Bullet(5, "Display Google AdMob advertisements."),
+                      Bullet(
+                        0,
+                        'Authenticate you and maintain your account using Google Sign-In and Firebase Authentication.',
+                      ),
+                      Bullet(
+                        1,
+                        'Provide online multiplayer gameplay and manage rooms.',
+                      ),
+                      Bullet(
+                        2,
+                        'Save game activity, scores, wins and leaderboards.',
+                      ),
+                      Bullet(
+                        3,
+                        'Display player names and relevant profile information to other players.',
+                      ),
+                      Bullet(
+                        4,
+                        'Help prevent abuse, cheating and unauthorized activity.',
+                      ),
+                      Bullet(5, 'Analyze crashes and improve app performance.'),
+                      Bullet(6, 'Display Google AdMob advertisements.'),
                     ],
                   ),
                 ),
@@ -103,44 +128,49 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 const CardWidget(
                   index: 4,
                   icon: Icons.campaign_outlined,
-                  title: "Advertising",
+                  title: 'Advertising',
                   description:
-                      "Google AdMob may collect device identifiers to provide personalized or non-personalized advertisements.",
+                      "The app uses Google AdMob to display advertisements. AdMob may collect or use device identifiers, approximate location and advertising interaction information, subject to your device settings, consent choices and Google's policies. Depending on applicable requirements and your choices, advertisements may be personalized or non-personalized. You can manage ad-related settings through your device and Google settings.",
                 ),
-
                 const CardWidget(
                   index: 5,
                   icon: Icons.analytics_outlined,
-                  title: "Analytics",
+                  title: 'Analytics',
                   description:
-                      "Firebase Analytics and Crashlytics help us improve stability and user experience.",
+                      'Firebase Analytics may collect app usage and interaction information, while Firebase Crashlytics may collect crash reports and diagnostic information. We use these services to understand app performance, fix errors and improve the user experience.',
                 ),
 
                 const CardWidget(
                   index: 6,
                   icon: Icons.notifications_active_outlined,
-                  title: "Notifications",
+                  title: 'Notifications',
                   description:
-                      "Firebase Cloud Messaging (FCM) may be used for gameplay notifications and announcements.",
+                      'Firebase Cloud Messaging (FCM) may be used for gameplay notifications and announcements.',
                 ),
 
                 const CardWidget(
                   index: 7,
                   icon: Icons.storage_outlined,
-                  title: "Data Storage",
+                  title: 'Data Storage',
                   description:
-                      "Data is securely stored using Firebase and Supabase.",
+                      'Account and authentication information is handled through Firebase Authentication. Depending on the feature, gameplay and room information may be stored and processed using Firebase and Supabase. Data is retained for as long as needed to provide the service, meet legitimate operational needs, or comply with applicable legal requirements. Deleting your account may remove or de-identify associated data, subject to technical and legal retention requirements.',
                 ),
 
                 const CardWidget(
                   index: 8,
                   icon: Icons.share_outlined,
-                  title: "Data Sharing",
+                  title: 'Data Sharing',
                   child: Column(
                     children: [
-                      Bullet(0, "Google Firebase"),
-                      Bullet(1, "Google AdMob"),
-                      Bullet(2, "Supabase"),
+                      Bullet(
+                        0,
+                        'Google services, including Google Sign-In, Firebase Authentication, Firebase Analytics, Crashlytics and Firebase Cloud Messaging, as applicable.',
+                      ),
+                      Bullet(1, 'Google AdMob for advertising.'),
+                      Bullet(
+                        2,
+                        'Supabase for online gameplay and related data.',
+                      ),
                     ],
                   ),
                 ),
@@ -150,39 +180,39 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   icon: Icons.child_care_outlined,
                   title: "Children's Privacy",
                   description:
-                      "Children should use the app under parental supervision. We do not knowingly collect unnecessary personal information.",
+                      'Housie is intended for a general audience and is not designed to knowingly collect personal information from children in violation of applicable law. If you are a parent or guardian and believe a child has provided personal information, contact us at housieconnect@gmail.com so we can review the request and take appropriate action.',
                 ),
 
                 const CardWidget(
                   index: 10,
                   icon: Icons.security,
-                  title: "Data Security",
+                  title: 'Data Security',
                   description:
-                      "We use industry-standard security measures and encrypted connections.",
+                      'We use industry-standard security measures and encrypted connections.',
                 ),
 
                 const CardWidget(
                   index: 11,
                   icon: Icons.delete_outline,
-                  title: "Your Rights",
+                  title: 'Your Rights',
                   description:
-                      "You may delete your account and associated game data from the app or contact us by email.",
+                      'You may request deletion of your Housie account and associated data using the account deletion option in the app, if available, or by contacting housieconnect@gmail.com. Signing out or removing the app does not by itself delete your account or stored data. We may retain limited information where required for legal, security, fraud-prevention or legitimate operational purposes.',
                 ),
 
                 const CardWidget(
                   index: 12,
                   icon: Icons.update,
-                  title: "Changes",
+                  title: 'Changes',
                   description:
-                      "We may update this Privacy Policy periodically.",
+                      "We may update this Privacy Policy periodically. We will revise the 'Last Updated' date when changes are made. Continued use of the app after an update means you acknowledge the updated policy, to the extent permitted by applicable law.",
                 ),
 
                 const CardWidget(
                   index: 13,
                   icon: Icons.email_outlined,
-                  title: "Contact",
+                  title: 'Contact',
                   child: SelectableText(
-                    "housieconnect@gmail.com",
+                    'housieconnect@gmail.com',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       color: Colors.deepPurple,
@@ -194,7 +224,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
                 const Center(
                       child: Text(
-                        "© 2026 Housie Game. All Rights Reserved.",
+                        '© 2026 Housie Game. All Rights Reserved.',
                         style: TextStyle(color: AppColors.grey),
                       ),
                     )
@@ -243,7 +273,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
                         const Flexible(
                           child: Text(
-                            "Privacy Policy",
+                            'Privacy Policy',
                             style: TextStyle(
                               fontSize: 32,
                               color: AppColors.white,
@@ -264,7 +294,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           )
         else
           const Text(
-                "Privacy Policy",
+                'Privacy Policy',
                 style: TextStyle(
                   fontSize: 48,
                   color: AppColors.white,
@@ -281,7 +311,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
               ),
         const SizedBox(height: 10),
         const Text(
-              "Last Updated • June 30, 2026",
+              'Last Updated • June 30, 2026',
               style: TextStyle(
                 fontSize: 12,
                 color: AppColors.grey,

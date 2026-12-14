@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:housie_tambola/screens/homepage/sections/app_bar/nav_item.dart';
 import 'package:housie_tambola/utils/common_functions.dart';
 import 'package:housie_tambola/utils/constants.dart';
 import 'package:housie_tambola/utils/scroll_helper.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SideMenu extends StatelessWidget {
   const SideMenu({super.key});
@@ -19,50 +19,50 @@ class SideMenu extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             NavItem(
-              title: "Features",
+              title: 'Features',
               onTap: () {
                 context.pop();
                 ScrollHelper.scrollTo(Constants.features);
               },
             ),
             NavItem(
-              title: "How It Works",
+              title: 'How It Works',
               onTap: () {
                 context.pop();
                 ScrollHelper.scrollTo(Constants.howItWorks);
               },
             ),
             NavItem(
-              title: "Screen Shots",
+              title: 'Screen Shots',
               onTap: () {
                 context.pop();
                 ScrollHelper.scrollTo(Constants.screenshots);
               },
             ),
             NavItem(
-              title: "FAQ",
+              title: 'FAQ',
               onTap: () {
                 context.pop();
                 ScrollHelper.scrollTo(Constants.faq);
               },
             ),
             NavItem(
-              title: "Privacy",
+              title: 'Privacy',
               onTap: () {
-                context.go("/privacy");
+                context.go('/privacy');
               },
             ),
             NavItem(
-              title: "Terms",
+              title: 'Terms',
               onTap: () {
-                context.go("/terms");
+                context.go('/terms');
               },
             ),
 
             NavItem(
-              title: "Delete",
+              title: 'Delete',
               onTap: () {
-                context.go("/delete");
+                context.go('/delete');
               },
             ),
 
@@ -71,7 +71,7 @@ class SideMenu extends StatelessWidget {
                 CommonFunctions().openPlayStore();
               },
               child: const Text(
-                "Download",
+                'Download',
                 style: TextStyle(
                   color: AppColors.text,
                   fontWeight: FontWeight.w600,

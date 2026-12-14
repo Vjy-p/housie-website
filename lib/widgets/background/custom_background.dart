@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:housie_tambola/screens/homepage/sections/app_bar/side_menu.dart';
 import 'package:housie_tambola/widgets/background/aurora_background.dart';
 import 'package:housie_tambola/widgets/background/floating_ball_layer.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomBackground extends StatelessWidget {
   const CustomBackground({super.key, this.appBar, required this.child});

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:housie_tambola/screens/homepage/sections/hero/desktop_hero.dart';
 import 'package:housie_tambola/screens/homepage/sections/hero/mobile_hero.dart';
 import 'package:housie_tambola/utils/constants.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../utils/responsive.dart';
 

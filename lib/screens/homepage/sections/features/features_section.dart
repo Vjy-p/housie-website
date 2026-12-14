@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:housie_tambola/models/feature_model.dart';
 import 'package:housie_tambola/utils/constants.dart';
 import 'package:housie_tambola/utils/responsive.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'feature_card.dart';
 
@@ -12,36 +12,36 @@ class FeaturesSection extends StatelessWidget {
   final List<FeatureModel> features = const [
     FeatureModel(
       icon: Icons.groups,
-      title: "Multiplayer",
-      subtitle: "Play with friends in real time.",
+      title: 'Multiplayer',
+      subtitle: 'Play with friends in real time.',
     ),
     FeatureModel(
       icon: Icons.bolt,
-      title: "Realtime",
-      subtitle: "Fast synchronization.",
+      title: 'Realtime',
+      subtitle: 'Fast synchronization.',
     ),
     FeatureModel(
       icon: Icons.emoji_events,
-      title: "Winner Detection",
-      subtitle: "Automatic claim validation.",
+      title: 'Winner Detection',
+      subtitle: 'Automatic claim validation.',
     ),
 
     FeatureModel(
       icon: Icons.notifications,
-      title: "Notifications",
-      subtitle: "Never miss your turn.",
+      title: 'Notifications',
+      subtitle: 'Never miss your turn.',
     ),
 
     FeatureModel(
       icon: Icons.security,
-      title: "Secure Login",
-      subtitle: "Protected with Firebase.",
+      title: 'Secure Login',
+      subtitle: 'Protected with Firebase.',
     ),
 
     FeatureModel(
       icon: Icons.confirmation_number,
-      title: "Smart Tickets",
-      subtitle: "Beautiful auto-generated tickets.",
+      title: 'Smart Tickets',
+      subtitle: 'Beautiful auto-generated tickets.',
     ),
   ];
 
@@ -61,7 +61,7 @@ class FeaturesSection extends StatelessWidget {
       child: Column(
         children: [
           const Text(
-            "Everything You Need",
+            'Everything You Need',
             style: TextStyle(
               color: AppColors.white,
               fontWeight: FontWeight.bold,

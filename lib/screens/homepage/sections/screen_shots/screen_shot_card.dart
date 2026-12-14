@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ScreenshotCard extends StatefulWidget {
   final String title;

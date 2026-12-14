@@ -83,7 +83,7 @@ class CommonFunctions {
 
     try {
       await launchUrl(emailUri);
-      log("sending an email");
+      log('sending an email');
     } catch (e) {
       log("\nCan't make a send an email $e");
       // customToast(message: "Can't make a send an email");

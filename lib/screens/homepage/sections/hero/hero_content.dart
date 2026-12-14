@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:housie_tambola/utils/common_functions.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HeroContent extends StatelessWidget {
   const HeroContent({super.key});
@@ -18,7 +18,7 @@ class HeroContent extends StatelessWidget {
             borderRadius: BorderRadius.circular(30),
           ),
           child: const Text(
-            "🎉 Real-Time Multiplayer",
+            '🎉 Real-Time Multiplayer',
             style: TextStyle(
               color: AppColors.text,
               fontWeight: FontWeight.bold,
@@ -28,7 +28,7 @@ class HeroContent extends StatelessWidget {
         ).animate().fade().slideX(),
         const SizedBox(height: 25),
         const Text(
-          "Play Tambola\nwith Friends",
+          'Play Tambola\nwith Friends',
           style: TextStyle(
             color: AppColors.text,
             fontWeight: FontWeight.bold,
@@ -38,7 +38,7 @@ class HeroContent extends StatelessWidget {
         ).animate().fade(delay: 300.ms).slideY(),
         const SizedBox(height: 24),
         const Text(
-          "Create rooms, invite friends, and enjoy seamless real-time Tambola games anytime, anywhere.",
+          'Create rooms, invite friends, and enjoy seamless real-time Tambola games anytime, anywhere.',
           style: TextStyle(
             color: AppColors.subtitle,
             fontWeight: FontWeight.bold,
@@ -55,7 +55,7 @@ class HeroContent extends StatelessWidget {
               },
               icon: const Icon(Icons.download, color: AppColors.white),
               label: const Text(
-                "Download App",
+                'Download App',
                 style: TextStyle(
                   color: AppColors.text,
                   fontWeight: FontWeight.normal,
@@ -69,7 +69,7 @@ class HeroContent extends StatelessWidget {
             OutlinedButton(
               onPressed: () {},
               child: const Text(
-                "Learn More",
+                'Learn More',
                 style: TextStyle(
                   color: AppColors.text,
                   fontWeight: FontWeight.normal,
@@ -85,7 +85,7 @@ class HeroContent extends StatelessWidget {
             Icon(Icons.star, color: Colors.amber),
             SizedBox(width: 8),
             Text(
-              "10K+ Happy Players",
+              '10K+ Happy Players',
               style: TextStyle(
                 color: AppColors.text,
                 fontWeight: FontWeight.bold,

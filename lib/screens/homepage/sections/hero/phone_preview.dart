@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:housie_tambola/utils/responsive.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PhonePreview extends StatelessWidget {
   const PhonePreview({super.key});
@@ -21,7 +21,7 @@ class PhonePreview extends StatelessWidget {
                           borderRadius: BorderRadiusGeometry.circular(12),
                           clipBehavior: Clip.antiAlias,
                           child: Image.asset(
-                            "assets/images/banner.png",
+                            'assets/images/banner.png',
                             fit: BoxFit.cover,
                           ),
                         )
@@ -42,7 +42,7 @@ class PhonePreview extends StatelessWidget {
                         borderRadius: BorderRadiusGeometry.circular(12),
                         clipBehavior: Clip.antiAlias,
                         child: Image.asset(
-                          "assets/images/banner.png",
+                          'assets/images/banner.png',
                           fit: BoxFit.cover,
                         ),
                       )

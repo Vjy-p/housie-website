@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:housie_tambola/screens/homepage/sections/how_it_wroks/game_mode_card.dart';
 import 'package:housie_tambola/utils/constants.dart';
 import 'package:housie_tambola/utils/responsive.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HowItWorksSection extends StatelessWidget {
   const HowItWorksSection({super.key});
@@ -24,7 +24,7 @@ class HowItWorksSection extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              "How It Works",
+              'How It Works',
               style: TextStyle(
                 fontSize: isMobile ? 36 : 48,
                 fontWeight: FontWeight.bold,
@@ -33,7 +33,7 @@ class HowItWorksSection extends StatelessWidget {
             ).animate().fadeIn(duration: 600.ms).slideY(begin: .15),
 
             const Text(
-              "Choose your favorite way to play Housie.",
+              'Choose your favorite way to play Housie.',
               textAlign: TextAlign.center,
               style: TextStyle(color: AppColors.subtitle, fontSize: 16),
             ).animate(delay: 150.ms).fadeIn(duration: 500.ms),
@@ -48,21 +48,21 @@ class HowItWorksSection extends StatelessWidget {
                 children: [
                   GameModeCard(
                     icon: Icons.smart_toy_outlined,
-                    title: "Play with Computer",
+                    title: 'Play with Computer',
                     description:
-                        "Start instantly against the computer. Receive your ticket, watch live number calling, claim winning patterns and enjoy a complete offline experience.",
+                        'Start instantly against the computer. Receive your ticket, watch live number calling, claim winning patterns and enjoy a complete offline experience.',
                   ),
                   GameModeCard(
                     icon: Icons.wifi_tethering,
-                    title: "Play with Friends (Offline)",
+                    title: 'Play with Friends (Offline)',
                     description:
-                        "Create or join a nearby room using Wi-Fi, Bluetooth and Nearby Devices. Play together without an internet connection.",
+                        'Create or join a nearby room using Wi-Fi, Bluetooth and Nearby Devices. Play together without an internet connection.',
                   ),
                   GameModeCard(
                     icon: Icons.public,
-                    title: "Play with Friends (Online)",
+                    title: 'Play with Friends (Online)',
                     description:
-                        "Invite friends from anywhere. Create or join an online room and enjoy real-time multiplayer gameplay together.",
+                        'Invite friends from anywhere. Create or join an online room and enjoy real-time multiplayer gameplay together.',
                   ),
                 ],
               ),

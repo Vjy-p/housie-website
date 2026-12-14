@@ -62,7 +62,7 @@ class CardWidget extends StatelessWidget {
               ?child,
               if (description != null && description?.isNotEmpty == true)
                 Text(
-                  description ?? "",
+                  description ?? '',
                   style: const TextStyle(
                     color: AppColors.subtitle,
                     fontWeight: FontWeight.normal,

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LogoWidget extends StatelessWidget {
   const LogoWidget({super.key});
@@ -18,11 +18,11 @@ class LogoWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
           ),
           alignment: Alignment.center,
-          child: Image.asset("assets/icons/housie.png", fit: BoxFit.cover),
+          child: Image.asset('assets/icons/housie.png', fit: BoxFit.cover),
         ),
 
         const Text(
-          "Housie",
+          'Housie',
           style: TextStyle(
             fontWeight: FontWeight.bold,
             color: AppColors.white,

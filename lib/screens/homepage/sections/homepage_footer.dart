@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +7,7 @@ import 'package:housie_tambola/utils/constants.dart';
 import 'package:housie_tambola/utils/responsive.dart';
 import 'package:housie_tambola/utils/scroll_helper.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomepageFooter extends StatelessWidget {
   const HomepageFooter({super.key});
@@ -44,7 +44,7 @@ class HomepageFooter extends StatelessWidget {
                     LogoWidget(),
                     SizedBox(height: 16),
                     Text(
-                      "Play Housie with friends anytime, anywhere.",
+                      'Play Housie with friends anytime, anywhere.',
                       style: TextStyle(color: AppColors.subtitle, height: 1.6),
                     ),
                   ],
@@ -58,25 +58,25 @@ class HomepageFooter extends StatelessWidget {
                   const Padding(
                     padding: EdgeInsets.only(left: 6, bottom: 6),
                     child: Text(
-                      "Quick Links",
+                      'Quick Links',
                       style: TextStyle(color: AppColors.white),
                     ),
                   ),
-                  textButton("Features", () {
+                  textButton('Features', () {
                     ScrollHelper.scrollTo(Constants.features);
                   }),
-                  textButton("FAQ", () {
+                  textButton('FAQ', () {
                     ScrollHelper.scrollTo(Constants.faq);
                   }),
-                  textButton("Privacy Policy", () {
-                    context.go("/privacy");
+                  textButton('Privacy Policy', () {
+                    context.go('/privacy');
                   }),
-                  textButton("Terms", () {
-                    context.go("/terms");
+                  textButton('Terms', () {
+                    context.go('/terms');
                   }),
 
-                  textButton("Delete Account", () {
-                    context.go("/delete");
+                  textButton('Delete Account', () {
+                    context.go('/delete');
                   }),
                 ],
               ),
@@ -87,24 +87,24 @@ class HomepageFooter extends StatelessWidget {
                   const Padding(
                     padding: EdgeInsets.only(left: 6, bottom: 10),
                     child: Text(
-                      "Support",
+                      'Support',
                       style: TextStyle(color: AppColors.white),
                     ),
                   ),
                   const Padding(
                     padding: EdgeInsets.only(left: 8, bottom: 4),
                     child: SelectableText(
-                      "housieconnect@gmail.com",
+                      'housieconnect@gmail.com',
                       style: TextStyle(
                         color: Colors.deepPurple,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
-                  textButton("How It Works", () {
+                  textButton('How It Works', () {
                     ScrollHelper.scrollTo(Constants.howItWorks);
                   }),
-                  textButton("Screenshots", () {
+                  textButton('Screenshots', () {
                     ScrollHelper.scrollTo(Constants.screenshots);
                   }),
                 ],
@@ -113,7 +113,7 @@ class HomepageFooter extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    "Download",
+                    'Download',
                     style: TextStyle(
                       color: AppColors.white,
                       fontWeight: FontWeight.bold,
@@ -131,7 +131,7 @@ class HomepageFooter extends StatelessWidget {
                     },
                     icon: SvgPicture.asset(
                       height: 42,
-                      "assets/images/google_play_store.svg",
+                      'assets/images/google_play_store.svg',
                     ),
                   ),
                 ],
@@ -148,7 +148,7 @@ class HomepageFooter extends StatelessWidget {
           ),
 
           const Text(
-            "© 2026 Housie Game. All Rights Reserved.",
+            '© 2026 Housie Game. All Rights Reserved.',
             style: TextStyle(color: AppColors.grey),
           ),
         ],

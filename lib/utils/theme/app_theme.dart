@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 
@@ -11,7 +11,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
       scaffoldBackgroundColor: AppColors.background,
-      textTheme: GoogleFonts.radleyTextTheme(),
+      fontFamily: GoogleFonts.radley().fontFamily,
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -42,7 +42,7 @@ class AppTheme {
   static ThemeData dark = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
-    textTheme: GoogleFonts.radleyTextTheme(),
+    fontFamily: GoogleFonts.radley().fontFamily,
     // primaryTextTheme: GoogleFonts.radleyTextTheme(),
     // textTheme: GoogleFonts.ramabhadraTextTheme(),
     // primaryTextTheme: GoogleFonts.ramabhadraTextTheme(),

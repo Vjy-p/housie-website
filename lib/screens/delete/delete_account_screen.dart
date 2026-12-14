@@ -1,5 +1,4 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:housie_tambola/utils/responsive.dart';
@@ -8,6 +7,7 @@ import 'package:housie_tambola/widgets/background/custom_background.dart';
 import 'package:housie_tambola/widgets/bullet_widget.dart';
 import 'package:housie_tambola/widgets/card_widget.dart';
 import 'package:housie_tambola/widgets/glass_container.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DeleteAccountScreen extends StatelessWidget {
   const DeleteAccountScreen({super.key});
@@ -34,7 +34,7 @@ class DeleteAccountScreen extends StatelessWidget {
                     if (context.canPop()) {
                       context.pop();
                     } else {
-                      context.go("/");
+                      context.go('/');
                     }
                   },
                 ),
@@ -45,15 +45,15 @@ class DeleteAccountScreen extends StatelessWidget {
                 const CardWidget(
                   index: 0,
                   icon: Icons.info_outline,
-                  title: "Delete Your Account",
+                  title: 'Delete Your Account',
                   description:
-                      "Housie Game allows you to permanently delete your account and associated data at any time. You can complete this process directly within the app without contacting support.",
+                      'Housie Game allows you to permanently delete your account and associated data at any time. You can complete this process directly within the app without contacting support.',
                 ),
 
                 CardWidget(
                   index: 1,
                   icon: Icons.warning_amber_rounded,
-                  title: "Important",
+                  title: 'Important',
                   child: Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(16),
@@ -65,7 +65,7 @@ class DeleteAccountScreen extends StatelessWidget {
                       ),
                     ),
                     child: const Text(
-                      "Deleting your account is permanent and cannot be undone.",
+                      'Deleting your account is permanent and cannot be undone.',
                       style: TextStyle(
                         color: AppColors.orange,
                         fontWeight: FontWeight.w600,
@@ -77,16 +77,16 @@ class DeleteAccountScreen extends StatelessWidget {
                 const CardWidget(
                   index: 2,
                   icon: Icons.list_alt,
-                  title: "How to Delete Your Account",
+                  title: 'How to Delete Your Account',
                   child: Column(
                     children: [
-                      Bullet(0, "Open the Housie Game app."),
-                      Bullet(1, "Go to your Profile."),
-                      Bullet(2, "Tap Delete Account."),
-                      Bullet(3, "Read the confirmation message."),
+                      Bullet(0, 'Open the Housie Game app.'),
+                      Bullet(1, 'Go to your Profile.'),
+                      Bullet(2, 'Tap Delete Account.'),
+                      Bullet(3, 'Read the confirmation message.'),
                       Bullet(
                         4,
-                        "Tap Delete to permanently remove your account.",
+                        'Tap Delete to permanently remove your account.',
                       ),
                     ],
                   ),
@@ -95,16 +95,19 @@ class DeleteAccountScreen extends StatelessWidget {
                 const CardWidget(
                   index: 3,
                   icon: Icons.delete_forever_outlined,
-                  title: "Data That Will Be Deleted",
+                  title: 'Data That Will Be Deleted',
                   child: Column(
                     children: [
-                      Bullet(0, "Your anonymous account."),
-                      Bullet(1, "Your display name."),
-                      Bullet(2, "Your profile picture."),
-                      Bullet(3, "Your game profile."),
-                      Bullet(4, "Your leaderboard information."),
-                      Bullet(5, "Your gameplay statistics."),
-                      Bullet(6, "Your game history stored in our database."),
+                      Bullet(
+                        0,
+                        'Email and Google profile information stored by the app.',
+                      ),
+                      Bullet(1, 'Your display name.'),
+                      Bullet(2, 'Your profile picture.'),
+                      Bullet(3, 'Your game profile.'),
+                      Bullet(4, 'Your leaderboard information.'),
+                      Bullet(5, 'Your gameplay statistics.'),
+                      Bullet(6, 'Your game history stored in our database.'),
                     ],
                   ),
                 ),
@@ -112,16 +115,16 @@ class DeleteAccountScreen extends StatelessWidget {
                 const CardWidget(
                   index: 4,
                   icon: Icons.storage_outlined,
-                  title: "Data That May Be Retained",
+                  title: 'Data That May Be Retained',
                   description:
-                      "Certain anonymous information may be retained for a limited period where required for:",
+                      'Certain Google Sign-In information may be retained for a limited period where required for:',
                   child: Column(
                     children: [
-                      Bullet(0, "Fraud prevention."),
-                      Bullet(1, "Security investigations."),
-                      Bullet(2, "Legal obligations."),
-                      Bullet(3, "Anonymous analytics."),
-                      Bullet(4, "Crash reporting."),
+                      Bullet(0, 'Fraud prevention.'),
+                      Bullet(1, 'Security investigations.'),
+                      Bullet(2, 'Legal obligations.'),
+                      Bullet(3, 'Anonymous analytics.'),
+                      Bullet(4, 'Crash reporting.'),
                     ],
                   ),
                 ),
@@ -129,20 +132,20 @@ class DeleteAccountScreen extends StatelessWidget {
                 const CardWidget(
                   index: 5,
                   icon: Icons.verified_user_outlined,
-                  title: "Privacy",
+                  title: 'Privacy',
                   description:
-                      "Any retained records do not personally identify you.",
+                      'Any retained records do not personally identify you.',
                 ),
 
                 const CardWidget(
                   index: 6,
                   icon: Icons.help_outline,
-                  title: "Need Help?",
+                  title: 'Need Help?',
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "If you cannot access the app and need assistance deleting your account, please contact us.",
+                        'If you cannot access the app and need assistance deleting your account, please contact us.',
                         style: TextStyle(
                           color: AppColors.subtitle,
                           fontSize: 14,
@@ -150,7 +153,7 @@ class DeleteAccountScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 16),
                       SelectableText(
-                        "housieconnect@gmail.com",
+                        'housieconnect@gmail.com',
                         style: TextStyle(
                           color: Colors.deepPurple,
                           fontWeight: FontWeight.bold,
@@ -158,7 +161,7 @@ class DeleteAccountScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 16),
                       Text(
-                        "Please include your in-game display name (if known) to help us locate your account.",
+                        'Please include your in-game display name (if known) to help us locate your account.',
                         style: TextStyle(
                           color: AppColors.subtitle,
                           fontSize: 14,
@@ -171,16 +174,16 @@ class DeleteAccountScreen extends StatelessWidget {
                 const CardWidget(
                   index: 7,
                   icon: Icons.schedule_outlined,
-                  title: "Processing Time",
+                  title: 'Processing Time',
                   description:
-                      "If a manual deletion request is required, we aim to process it within 30 days.",
+                      'If a manual deletion request is required, we aim to process it within 30 days.',
                 ),
 
                 const SizedBox(height: 60),
 
                 const Center(
                       child: Text(
-                        "© 2026 Housie Game. All Rights Reserved.",
+                        '© 2026 Housie Game. All Rights Reserved.',
                         style: TextStyle(color: AppColors.grey),
                       ),
                     )
@@ -229,7 +232,7 @@ class DeleteAccountScreen extends StatelessWidget {
 
                         const Flexible(
                           child: Text(
-                            "Delete Account",
+                            'Delete Account',
                             style: TextStyle(
                               fontSize: 32,
                               color: AppColors.white,
@@ -250,7 +253,7 @@ class DeleteAccountScreen extends StatelessWidget {
           )
         else
           const Text(
-                "Delete Account",
+                'Delete Account',
                 style: TextStyle(
                   fontSize: 48,
                   color: AppColors.white,
@@ -268,7 +271,7 @@ class DeleteAccountScreen extends StatelessWidget {
 
         const SizedBox(height: 10),
         const Text(
-              "Last Updated • June 30, 2026",
+              'Last Updated • June 30, 2026',
               style: TextStyle(fontSize: 12, color: AppColors.grey),
             )
             .animate(delay: 250.ms)

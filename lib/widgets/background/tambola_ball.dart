@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TambolaBall extends StatelessWidget {
   const TambolaBall({super.key, required this.number, required this.size});
@@ -30,7 +30,7 @@ class TambolaBall extends StatelessWidget {
       ),
       alignment: Alignment.center,
       child: Text(
-        number.toString().padLeft(2, "0"),
+        number.toString().padLeft(2, '0'),
         style: TextStyle(
           color: AppColors.white.withValues(alpha: .45),
           fontWeight: FontWeight.bold,

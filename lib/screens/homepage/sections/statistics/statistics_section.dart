@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:housie_tambola/screens/homepage/sections/statistics/statistics_card.dart';
 import 'package:housie_tambola/utils/responsive.dart';
+import 'package:material_ui/material_ui.dart';
 
 class StatisticsSection extends StatelessWidget {
   const StatisticsSection({super.key});
@@ -22,10 +22,10 @@ class StatisticsSection extends StatelessWidget {
           runSpacing: 30,
           alignment: WrapAlignment.center,
           children: [
-            StatisticsCard("12K+", "Players"),
-            StatisticsCard("1500+", "Games"),
-            StatisticsCard("500+", "Rooms"),
-            StatisticsCard("99.9%", "Uptime"),
+            StatisticsCard('12K+', 'Players'),
+            StatisticsCard('1500+', 'Games'),
+            StatisticsCard('500+', 'Rooms'),
+            StatisticsCard('99.9%', 'Uptime'),
           ],
         ),
       ),

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NavItem extends StatefulWidget {
   const NavItem({super.key, required this.title, required this.onTap});

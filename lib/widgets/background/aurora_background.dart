@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:housie_tambola/widgets/background/aurora_pointer.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AuroraBackground extends StatefulWidget {
   const AuroraBackground({super.key});

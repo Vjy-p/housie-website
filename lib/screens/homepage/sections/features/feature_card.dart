@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:housie_tambola/utils/responsive.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
 import 'package:housie_tambola/widgets/glass_container.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FeatureCard extends StatefulWidget {
   final IconData icon;

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:housie_tambola/screens/homepage/sections/app_bar/logo_widget.dart';
@@ -15,6 +14,7 @@ import 'package:housie_tambola/utils/responsive.dart';
 import 'package:housie_tambola/utils/scroll_helper.dart';
 import 'package:housie_tambola/utils/theme/app_colors.dart';
 import 'package:housie_tambola/widgets/background/custom_background.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -105,28 +105,28 @@ class HomePage extends StatelessWidget {
                       )
                     else ...[
                       NavItem(
-                        title: "Features",
+                        title: 'Features',
                         onTap: () {
                           ScrollHelper.scrollTo(Constants.features);
                           // context.go("/features");
                         },
                       ),
                       NavItem(
-                        title: "Privacy",
+                        title: 'Privacy',
                         onTap: () {
-                          context.go("/privacy");
+                          context.go('/privacy');
                         },
                       ),
                       NavItem(
-                        title: "Terms",
+                        title: 'Terms',
                         onTap: () {
-                          context.go("/terms");
+                          context.go('/terms');
                         },
                       ),
                       NavItem(
-                        title: "Delete",
+                        title: 'Delete',
                         onTap: () {
-                          context.go("/delete");
+                          context.go('/delete');
                         },
                       ),
                       Padding(
@@ -136,7 +136,7 @@ class HomePage extends StatelessWidget {
                             CommonFunctions().openPlayStore();
                           },
                           child: const Text(
-                            "Download",
+                            'Download',
                             style: TextStyle(
                               color: AppColors.text,
                               fontWeight: FontWeight.w600,
